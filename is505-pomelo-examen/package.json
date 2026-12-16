@@ -1,0 +1,13 @@
+{
+  "name": "is505-pomelo",
+  "version": "3.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs",
+    "start": "node --env-file-if-exists=.env.local server/local.mjs"
+  },
+  "dependencies": {}
+}

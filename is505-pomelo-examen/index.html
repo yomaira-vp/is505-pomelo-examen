@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pomelo · Proyectos y tiempo</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Principal">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" fill="#c5ec88"/>
+        <path d="M18 5a13 13 0 0 1 13 13H18Z" fill="#174035"/>
+        <circle cx="18" cy="18" r="3" fill="#174035"/>
+      </svg>Pomelo
+    </a>
+    <a href="#proyectos">Proyectos</a><a href="#sesiones">Sesiones</a>
+    <a href="./timer.html" class="timer" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l3 2M9 2h6m-3 0v4m6 2 2-2"/></svg>
+      Modo enfoque ↗
+    </a>
+  </nav>
+</header>
+<main>
+  <div id="warning" role="alert" hidden></div>
+  <div id="loading" role="status">Cargando tu espacio…</div>
+  <noscript>Activa JavaScript para ver tus proyectos.</noscript>
+  <div id="app" hidden>
+    <div class="heading">
+      <div><span class="tag" id="today"></span><h1>Registro de tiempo</h1></div>
+      <button id="addSession" class="primary">＋ Registrar sesión</button>
+    </div>
+    <div class="grid">
+      <section class="activity">
+        <div class="line">
+          <h2>Actividad semanal</h2>
+          <div class="line controls">
+            <button id="back" aria-label="Semana anterior">‹</button>
+            <button id="period" title="Volver a esta semana"></button>
+            <button id="forward" aria-label="Semana siguiente">›</button>
+          </div>
+        </div>
+        <div id="stats"></div>
+        <div id="chart" aria-label="Tiempo registrado por día de la semana"></div>
+      </section>
+      <section id="proyectos">
+        <div class="line"><h2>Proyectos</h2><button id="addProject">＋ Nuevo proyecto</button></div>
+        <p>Horas acumuladas de cada presupuesto</p>
+        <div id="projects"></div>
+      </section>
+    </div>
+    <section id="sesiones">
+      <div class="line"><h2>Sesiones</h2><button id="csv">↓ Exportar CSV</button></div>
+      <div class="filters">
+        <input id="term" type="search" placeholder="Buscar en las notas…" aria-label="Buscar en las notas">
+        <select id="filter" aria-label="Filtrar por proyecto"></select>
+        <select id="range" aria-label="Filtrar por período">
+          <option value="all">Todo el historial</option><option value="week">Semana del gráfico</option><option value="day">Hoy</option>
+        </select>
+        <span id="totals" role="status"></span>
+      </div>
+      <div id="history"></div>
+    </section>
+    <footer>Pomelo · El temporizador se abre en otra pestaña. Al terminar, registra tu sesión aquí.</footer>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="dialogTitle">
+  <form id="form">
+    <h2 id="dialogTitle"></h2>
+    <div id="fields"></div>
+    <p id="problem" role="alert" hidden></p>
+    <div class="line">
+      <button id="cancel" type="button">Cancelar</button>
+      <button class="primary" id="accept" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
