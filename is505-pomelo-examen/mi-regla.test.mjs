@@ -12,5 +12,5 @@ test('Un proyecto solo acepta entre 0.5 y 10000 horas', () => {
   const regla = sql.match(/budget between ([\d.]+) and ([\d.]+)/);
   assert.ok(regla, 'No existe la regla de horas');
   assert.equal(Number(regla[1]), 0.5);
-  assert.equal(Number(regla[2]), 9999);
+  assert.equal(Number(regla[2]), 10000);
 });
